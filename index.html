@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#080808">
+  <meta name="description" content="REFLEX PRO — teste seus reflexos.">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/icon-192.svg" type="image/svg+xml">
+  <title>REFLEX PRO</title>
+  <style>
+    :root{--gold:#e7bd55;--gold2:#ffdf82;--bg:#070707;--panel:#11110f;--muted:#9a927e;--line:#3c321c}
+    *{box-sizing:border-box} body{margin:0;background:radial-gradient(ellipse at 50% 0%,#28200e 0,#0a0907 38%,#050505 80%);color:#f7f0df;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;min-height:100svh}
+    .wrap{max-width:520px;margin:auto;padding:22px 18px calc(28px + env(safe-area-inset-bottom))}
+    header{display:flex;justify-content:space-between;align-items:center;margin:8px 0 30px}
+    .brand{font-weight:900;letter-spacing:3px;font-size:22px;color:var(--gold2);text-shadow:0 0 18px #c18b2c66}
+    .tag{font-size:10px;letter-spacing:2px;color:#a99a72;border:1px solid var(--line);border-radius:99px;padding:6px 10px}
+    .hero{text-align:center;padding:12px 4px 22px}
+    h1{font-size:38px;line-height:1.05;margin:8px 0;color:#fff2cb;letter-spacing:1px}
+    .sub{color:#b9ad91;font-size:14px;line-height:1.5;margin:12px auto 22px;max-width:330px}
+    .panel{background:linear-gradient(145deg,#17150f,#0d0d0c);border:1px solid var(--line);border-radius:20px;padding:18px;box-shadow:0 12px 40px #0008}
+    .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:18px 0}
+    .stat{background:#0a0a09;border:1px solid #2e281b;border-radius:13px;padding:12px 6px;text-align:center}
+    .stat b{display:block;font-size:22px;color:var(--gold2)} .stat span{font-size:10px;color:var(--muted);letter-spacing:1px}
+    button{border:0;cursor:pointer;font:inherit}
+    .primary{width:100%;border-radius:14px;padding:16px;background:linear-gradient(110deg,#9c6c1e,#f1ce70,#a87925);color:#171107;font-weight:900;letter-spacing:1.5px;box-shadow:0 0 24px #d8a94333}
+    .secondary{background:#17150f;border:1px solid var(--line);color:var(--gold2);border-radius:12px;padding:11px 14px}
+    .hint{text-align:center;color:#8e846e;font-size:12px;margin-top:14px}
+    .game-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;color:#cfc3a3;font-size:13px}
+    #arena{height:min(58vh,470px);min-height:340px;position:relative;overflow:hidden;border-radius:20px;border:1px solid #5c4820;background:radial-gradient(circle at center,#211a0d 0,#0b0b0a 62%,#060606 100%);touch-action:manipulation}
+    #target{display:none;position:absolute;width:76px;height:76px;border-radius:50%;background:radial-gradient(circle,#fff6c7 0 8%,#ffdc76 10% 27%,#b47b20 42%,#5a3a0b 58%,#f5c95b 65%,#3c290c 73%);border:2px solid #ffe6a0;box-shadow:0 0 15px #ffcf5d,0 0 38px #d79c2a;transform:translate(-50%,-50%);animation:pulse .75s infinite alternate}
+    @keyframes pulse{to{box-shadow:0 0 24px #ffdf83,0 0 55px #d79c2a;scale:1.06}}
+    #overlay{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:20px;color:#e8d7a8;font-weight:700;font-size:22px}
+    .hidden{display:none!important}
+    .row{display:flex;gap:10px;margin-top:12px}.row>*{flex:1}
+    .section-title{color:var(--gold2);font-size:12px;letter-spacing:2px;margin:18px 0 8px}
+    .note{font-size:12px;color:#8f8776;line-height:1.5}
+    footer{text-align:center;color:#625b4d;font-size:10px;margin-top:22px;letter-spacing:1px}
+  </style>
+</head>
+<body>
+<div class="wrap">
+  <header><div class="brand">✦ REFLEX PRO</div><div class="tag">ARCADE • BETA</div></header>
+  <main id="home">
+    <section class="hero">
+      <div class="tag">DESAFIE SEUS REFLEXOS</div>
+      <h1>VOCÊ É<br><span style="color:var(--gold2)">RÁPIDO?</span></h1>
+      <p class="sub">Acerte os alvos dourados, construa seu combo e supere sua melhor pontuação.</p>
+    </section>
+    <section class="panel">
+      <div class="stats">
+        <div class="stat"><b id="bestHome">0</b><span>RECORDE</span></div>
+        <div class="stat"><b>∞</b><span>RODADAS</span></div>
+        <div class="stat"><b>1</b><span>ERRO = FIM</span></div>
+      </div>
+      <button class="primary" id="start">INICIAR PARTIDA</button>
+      <p class="hint">Toque somente no alvo luminoso. Não toque fora dele.</p>
+    </section>
+    <div class="section-title">COMO JOGAR</div>
+    <section class="panel note">1. Aguarde o alvo aparecer.<br>2. Toque nele o mais rápido possível.<br>3. Cada acerto aumenta sua pontuação.<br>4. Um toque fora do alvo encerra a partida.</section>
+    <div class="row"><button class="secondary" id="soundBtn">🔊 Som: ligado</button><button class="secondary" id="installBtn" hidden>＋ Instalar app</button></div>
+  </main>
+  <main id="game" class="hidden">
+    <div class="game-top"><span>PONTOS: <b id="score">0</b></span><span>COMBO: <b id="combo">0</b></span><button class="secondary" id="quit">Sair</button></div>
+    <div id="arena"><div id="overlay">Prepare-se...</div><button id="target" aria-label="Alvo dourado"></button></div>
+    <p class="hint">Toque no círculo dourado. Evite tocar no restante da arena.</p>
+  </main>
+  <main id="result" class="hidden">
+    <section class="hero"><div class="tag">PARTIDA ENCERRADA</div><h1 id="resultTitle">FIM DE JOGO</h1><p class="sub">Sua reação define seu próximo recorde.</p></section>
+    <section class="panel">
+      <div class="stats"><div class="stat"><b id="finalScore">0</b><span>PONTOS</span></div><div class="stat"><b id="finalBest">0</b><span>RECORDE</span></div><div class="stat"><b id="finalCombo">0</b><span>MELHOR COMBO</span></div></div>
+      <button class="primary" id="again">JOGAR NOVAMENTE</button>
+      <div class="row"><button class="secondary" id="homeBtn">Início</button><button class="secondary" id="share">Compartilhar</button></div>
+    </section>
+  </main>
+  <footer>REFLEX PRO • TREINE. REAJA. SUPERE.</footer>
+</div>
+<script>
+(() => {
+ const $=id=>document.getElementById(id);
+ let score=0,combo=0,bestCombo=0,best=Number(localStorage.getItem('rp-best')||0),sound=true,playing=false,spawnTimer=null,started=false;
+ let audio;
+ const show=id=>{['home','game','result'].forEach(x=>$(x).classList.toggle('hidden',x!==id));};
+ const tone=(f=650,d=.07,type='sine')=>{if(!sound)return;try{audio=audio||new (window.AudioContext||window.webkitAudioContext)();let o=audio.createOscillator(),g=audio.createGain();o.type=type;o.frequency.value=f;g.gain.value=.045;o.connect(g);g.connect(audio.destination);o.start();g.gain.exponentialRampToValueAtTime(.001,audio.currentTime+d);o.stop(audio.currentTime+d)}catch(e){}};
+ $('bestHome').textContent=best;
+ function placeTarget(){if(!playing)return;const a=$('arena'),t=$('target'),r=a.getBoundingClientRect(),pad=48;const x=pad+Math.random()*(r.width-pad*2),y=pad+Math.random()*(r.height-pad*2);t.style.left=x+'px';t.style.top=y+'px';t.style.display='block';}
+ function end(){if(!playing)return;playing=false;clearTimeout(spawnTimer);$('target').style.display='none';$('finalScore').textContent=score;$('finalCombo').textContent=bestCombo;if(score>best){best=score;localStorage.setItem('rp-best',best)}$('finalBest').textContent=best;$('bestHome').textContent=best;$('resultTitle').textContent=score>0?'BOA PARTIDA!':'TENTE NOVAMENTE';tone(180,.22,'triangle');show('result');}
+ function next(){if(!playing)return;placeTarget();}
+ function start(){score=0;combo=0;bestCombo=0;playing=true;$('score').textContent='0';$('combo').textContent='0';$('overlay').textContent='3';$('overlay').classList.remove('hidden');$('target').style.display='none';show('game');let n=3;$('overlay').textContent=n;tone(440,.08);const count=setInterval(()=>{n--;if(n>0){$('overlay').textContent=n;tone(500,.08)}else{clearInterval(count);$('overlay').classList.add('hidden');next();}},700);}
+ $('start').onclick=start;$('again').onclick=start;$('homeBtn').onclick=()=>show('home');$('quit').onclick=end;
+ $('target').onclick=e=>{e.stopPropagation();if(!playing)return;score++;combo++;bestCombo=Math.max(bestCombo,combo);$('score').textContent=score;$('combo').textContent=combo;tone(700+Math.min(score*12,500),.06);placeTarget();};
+ $('arena').onclick=e=>{if(e.target.id!=='target'&&playing)end();};
+ $('soundBtn').onclick=()=>{sound=!sound;$('soundBtn').textContent=sound?'🔊 Som: ligado':'🔇 Som: desligado';if(sound)tone();};
+ $('share').onclick=async()=>{const msg=`Fiz ${score} pontos no REFLEX PRO! Você consegue superar?`;if(navigator.share){try{await navigator.share({title:'REFLEX PRO',text:msg})}catch(e){}}else{try{await navigator.clipboard.writeText(msg);$('share').textContent='Copiado!'}catch(e){$('share').textContent=msg}}};
+ let deferredPrompt;window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferredPrompt=e;$('installBtn').hidden=false;});$('installBtn').onclick=async()=>{if(deferredPrompt){deferredPrompt.prompt();deferredPrompt=null}else alert('No Chrome, abra o menu ⋮ e escolha "Adicionar à tela inicial".');};
+ if('serviceWorker' in navigator && location.protocol.startsWith('http'))navigator.serviceWorker.register('./sw.js').catch(()=>{});
+})();
+</script>
+</body>
+</html>
